@@ -5,6 +5,16 @@ FROM python:3.15-alpine
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 
+# Upgrade the Alpine packages the base image shipped with.
+#
+# The python:3.15-alpine tag is rebuilt on Docker's schedule, not Alpine's, so
+# it can lag days behind a security fix that is already in the Alpine
+# repositories. The Trivy scan in CI blocks on any fixable HIGH, so without
+# this every PR goes red until Docker rebuilds. Dependabot cannot help: it
+# bumps versions, and this tag has none to bump. CI builds without a layer
+# cache, so each build picks up whatever fixes Alpine has published that day.
+RUN apk upgrade --no-cache
+
 # Set the working directory inside the container
 WORKDIR /app
 
