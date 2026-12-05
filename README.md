@@ -66,7 +66,7 @@ certificate, or that self-signed certificate itself.
 
 The usual causes are an empty file, a private key mounted in place of the certificate, or a certificate converted to DER (binary) form. Export the certificate from pfSense's certificate manager again (pfSense exports PEM), mount it at the same path, and restart. If you do not set `PFSENSE_CA_BUNDLE`, or yours already works, no action is needed. The image now runs Python 3.15. See [CHANGELOG.md](CHANGELOG.md) for everything in this release.
 
-To upgrade on your own schedule rather than whenever `latest` moves, pin a version tag such as `ghcr.io/toddawhittaker/pfsense-docker-alias:v0.3.0`.
+To upgrade on your own schedule rather than whenever `latest` moves, pin a version tag such as `ghcr.io/toddawhittaker/pfsense-docker-alias:v0.3.1`.
 
 ## Upgrading from v0.1.x ⬆️
 

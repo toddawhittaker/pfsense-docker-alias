@@ -3,6 +3,36 @@
 This project uses semantic versioning. It is still on `0.x`, which means a minor
 release may contain breaking changes — and `v0.2.0` and `v0.3.0` do.
 
+## v0.3.1 — 2026-12-05
+
+A maintenance release that updates Alpine system packages in the image. There are no
+code or configuration changes, so upgrading from `v0.3.0` needs no action.
+
+### Why this release exists
+
+**This service is not vulnerable to any of the CVEs below.** The `v0.3.0` image did
+contain the affected package versions, though, so an image scanner (Trivy, Grype, Docker
+Scout, or your registry's own scanning) may flag it. This release ships the fixed
+packages so the image scans clean and those alerts stop.
+
+| Package | CVE | In v0.3.0 | In v0.3.1 | Why this service is not affected |
+|---|---|---|---|---|
+| `busybox`, `busybox-binsh`, `ssl_client` | CVE-2026-140044 | 1.37.0-r31 | 1.37.0-r32 | The flaw is in BusyBox's built-in web server, which this image never starts. |
+| `libssl3`, `libcrypto3` (OpenSSL) | CVE-2026-107494, CVE-2026-124709 | 3.5.9-r0 | 3.5.10-r0 | Both flaws are in OpenSSL's QUIC support. Python's `ssl` module does not use QUIC, and this service talks to pfSense over ordinary HTTPS. |
+
+The image is still built on `python:3.15-alpine` (Python 3.15.2, Alpine 3.24.4).
+
+### How the image stays current from now on
+
+The fixes had been available from Alpine for a while, but Docker had not yet rebuilt the
+`python:3.15-alpine` image to include them. The image build now runs
+`apk upgrade`, so each release picks up Alpine's security fixes as soon as Alpine
+publishes them instead of waiting for Docker.
+
+### Project housekeeping
+
+- pylint, which only runs in CI, moves from 4.1.4 to 4.1.5.
+
 ## v0.3.0 — 2026-11-26
 
 One change can stop a deployment that runs today, which is why this is a minor release
