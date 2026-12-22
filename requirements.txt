@@ -1,6 +1,6 @@
 certifi==2026.11.20
 charset-normalizer==3.5.3
 docker==7.2.0
-idna==3.20
+idna==3.22
 requests==2.34.2
 urllib3==2.8.1
