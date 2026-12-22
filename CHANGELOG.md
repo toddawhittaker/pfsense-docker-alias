@@ -3,6 +3,35 @@
 This project uses semantic versioning. It is still on `0.x`, which means a minor
 release may contain breaking changes — and `v0.2.0` and `v0.3.0` do.
 
+## v0.3.2 — 2026-12-22
+
+A maintenance release that updates urllib3, the HTTP library under `requests`, to
+pick up four security fixes. There are no code or configuration changes, so upgrading
+from `v0.3.1` needs no action.
+
+### Why this release exists
+
+urllib3 2.8.1 fixes four advisories published on 2026-12-15. Two of them can reach this
+service; two cannot.
+
+| CVE | Severity | Affects this service? |
+|---|---|---|
+| CVE-2026-141413: multi-member gzip streaming can repeat data and exhaust memory | High | **Possibly.** `requests` reads pfSense's responses through the affected code. Only a hostile pfSense, or someone able to tamper with the connection to it, could send such a response. The worst case is that the service runs out of memory and stops. |
+| CVE-2026-141414: chunked responses with negative chunk sizes cause a denial of service | High | **Possibly**, in the same way and with the same worst case as the one above. |
+| CVE-2026-141412: proxy headers disclosed through tunnels in low-level redirects | High | No. It needs a low-level urllib3 call this service never makes. |
+| CVE-2026-141415: chunked Brotli streaming with `brotlicffi` can loop forever | Medium | No. `brotlicffi` is not installed in the image. |
+
+With certificate verification on (the default, with `PFSENSE_CA_BUNDLE` for a
+self-signed certificate), only pfSense itself can send those responses. If you run with
+`PFSENSE_VERIFY_SSL=false`, anyone who can tamper with the connection can too, so this
+upgrade matters more for you.
+
+### Project housekeeping
+
+- idna moves from 3.20 to 3.22. The service does not call it directly; it arrives
+  through `requests`.
+- pylint, which only runs in CI, moves from 4.1.5 to 4.2.0.
+
 ## v0.3.1 — 2026-12-05
 
 A maintenance release that updates Alpine system packages in the image. There are no
